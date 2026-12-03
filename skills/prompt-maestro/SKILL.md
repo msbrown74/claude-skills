@@ -1,5 +1,5 @@
 ---
-name: prompt-maestro
+name: "prompt-maestro"
 license: MIT
 metadata:
   version: "1.2.2"

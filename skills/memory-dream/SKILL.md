@@ -1,5 +1,5 @@
 ---
-name: memory-dream
+name: "memory-dream"
 description: Monthly "auto dream" cleanup of the user's persistent memory store (the mcp__memory__ files). Finds contradictions, stale or superseded facts, duplicates, structure and policy problems, then proposes a plan that compacts memory without losing utility and applies only what the user approves. Use when the user says "clean up my memory", "consolidate my memory", "audit my memory", "compact my memory", "memory dream" or "dream my memory", invokes /memory-dream, or a scheduled monthly run fires (report-only). Do NOT use for saving new facts, searching memory, or answering questions about the user.
 license: MIT
 metadata:

@@ -1,5 +1,5 @@
 ---
-name: reverse-outlining-documents
+name: "reverse-outlining-documents"
 metadata:
   version: "1.0.1"
 description: Extracts the heading hierarchy of an existing document into a read-only reverse outline (I./A./1./a. levels) with structural notes, excluding prose, examples, and filler. Use when the user says "reverse outline this", "outline this document", "show me the structure of this spec", "extract the headings", "map the hierarchy of this report", or "break down how this standard is organized", for an attached or pasted document such as a standard, specification, manual, report, procedure, paper, or textbook chapter. Do not use for summaries, abstracts, rewrites, translations, editing or reformatting a document, drafting new outlines or tables of contents for unwritten content, slide decks, or answering questions about a document's content.
