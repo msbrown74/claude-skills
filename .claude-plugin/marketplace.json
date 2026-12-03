@@ -6,7 +6,7 @@
     {
       "name": "core-skills",
       "source": "./",
-      "description": "Nine custom skills: delta-sync-maintenance, memory-dream, prompt-maestro, qc-sweep, qc-sweep-xlsx, reverse-outlining-documents, text-humanization, thread-archivist, and truth-seeking-panel.",
+      "description": "Ten custom skills: delta-sync-maintenance, memory-dream, no-bs-buyers-guide, prompt-maestro, qc-sweep, qc-sweep-xlsx, reverse-outlining-documents, text-humanization, thread-archivist, and truth-seeking-panel.",
       "category": "productivity"
     }
   ]
