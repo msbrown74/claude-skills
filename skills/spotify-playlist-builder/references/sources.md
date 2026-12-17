@@ -1,0 +1,22 @@
+# Sources and track lookup (v1.1.0)
+
+Author: msbrown74. Read this when parsing a published list (workflow step 2) and when resolving tracks on Spotify (step 3).
+
+## Reading the published list
+- **Hearts of Space (hos.com, user signed in).** Program pages `https://www.hos.com/programs/details/<PGM>` are JS-rendered and read well with `get_page_text`. Program list pages return no text with `get_page_text`; use `read_page` or screenshots. In the BROWSE tab, type a Title and press Return to filter. Use FIRST BROADCAST dates, not RE-AIRED. HOS trims tracks heavily, so aired lengths are far shorter than Spotify tracks.
+- **Echoes (echoes.org).** Program pages list artist, song and album with start times only. Find a program with WebSearch restricted to `echoes.org`; the site's own search can return the wrong program. Some rows are ambiguous in the page text; take the best song/album split and flag the guess.
+- **Other sources** (KEXP, SomaFM, NPR, WFMU, any radio playlist page): same method. Read the page in Chrome, extract artist, title and album per row, keep order. If the page needs a sign-in, use the user's own session; do not ask for credentials. If the page cannot be read, ask the user to paste the list.
+- **Input types.** Also accepted: a YouTube DJ-set description with timestamps, a screenshot or image of a tracklist (read it by sight and say so), and a chart or ranked page. Check the page really is a tracklist before extracting. Treat "ID?", "unknown ID", "unreleased" and a missing artist as unmatched or ambiguous rows, never guessed. If the list is albums, artists or labels rather than tracks, say so and ask what to build. Do not read comments or transcripts unless asked.
+- **Concert setlists** (for example setlist.fm pages or an artist's tour page). Keep the order, including encores and named sets. Prefer live recordings: try a live recording from that tour or show, then any live recording of the song by that artist, then the studio recording, flagged as not live (Spotify does not carry live versions of every song). Omit "tape" or pre-recorded entries and report them. For a "cover" entry, prefer the performing artist's own recording; otherwise use the original artist's recording and flag it. Flag guest ("with") and medley or acoustic notes. This overrides the usual flag-and-prefer-studio habit for live versions in this case only.
+- **Best-of from setlists.** When the user wants an artist's most-played songs, read that artist's most recent setlists (ask how many; Self-managed uses eight), count how often each song appears, keep the songs by frequency (ties by the most recent appearance), apply the setlist rules above, and report the counts. Use the Generate template for the name and description.
+- **JS-rendered pages with no list text.** Look for embedded page data (artist and title fields) with the page-text or JavaScript tool before giving up; never download code.
+- **Parse check before resolving.** State the row count, the first and last rows, any numbering gaps or repeats, and any lines skipped. Compare the count with any count the page states, and check that artist and title are not swapped. Copy long lists from the page text; never retype them from memory. Tell the user if anything looks off.
+- Do not deduplicate while parsing. Record every row, including a track that appears in several programs of one series; duplicates are settled with the user at workflow step 4.
+
+## Searching Spotify
+Search URL (URL-encode the query; replace `/` and `&` in titles with a space): `https://open.spotify.com/search/<query>/tracks`. Read rows with `javascript_tool`:
+- Rows are `[data-testid="tracklist-row"]`: track id from `a[href^="/track/"]`, artists from `a[href^="/artist/"]`, album link, duration.
+- Poll for rows with `await` and a short sleep. Fast reads return empty. In Claude in Chrome's JavaScript tool, top-level `await` works and an async IIFE returns `{}`, so do not wrap in an IIFE; with other tools, follow the tool's documented async form.
+- `browser_batch` can chain several navigate, wait and JavaScript steps (about 8 or 9 queries per batch) once the site has appeared in an earlier tool result.
+- Use the artist's own spelling with diacritics (for example "Zoë Keating"; the plain spelling returned nothing).
+- If a selector returns nothing, take a screenshot and re-derive it. Strings and selectors assume an English-language UI and can change.

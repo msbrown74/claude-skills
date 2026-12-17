@@ -1,12 +1,14 @@
 {
   "name": "msbrown74-skills",
   "description": "Personal collection of custom Claude skills by msbrown74.",
-  "owner": { "name": "msbrown74" },
+  "owner": {
+    "name": "msbrown74"
+  },
   "plugins": [
     {
       "name": "core-skills",
       "source": "./",
-      "description": "Ten custom skills: delta-sync-maintenance, memory-dream, no-bs-buyers-guide, prompt-maestro, qc-sweep, qc-sweep-xlsx, reverse-outlining-documents, text-humanization, thread-archivist, and truth-seeking-panel.",
+      "description": "Twelve custom skills: delta-sync-maintenance, memory-dream, no-bs-buyers-guide, prompt-maestro, qc-sweep, qc-sweep-xlsx, reverse-outlining-documents, spotify-playlist-builder, text-humanization, thread-archivist, truth-seeking-panel, and visual-variations.",
       "category": "productivity"
     }
   ]
