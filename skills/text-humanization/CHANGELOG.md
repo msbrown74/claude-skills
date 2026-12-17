@@ -2,6 +2,11 @@
 
 Earlier version history of SKILL.md was not recorded in the skill folder; this file starts at v1.0.2. The credits file has its own changelog.
 
+## v1.1.1 (2026-12-17)
+
+### Changed
+- Credits file updated to v1.2.2 (source accessed dates and the Aboudjem/humanizer-skill reviewed commit); see its own changelog. SKILL.md text is unchanged.
+
 ## v1.1.0 (2026-12-15)
 
 Updates from the 2026-12-08 source freshness check of Wikipedia's "Signs of AI writing" page.

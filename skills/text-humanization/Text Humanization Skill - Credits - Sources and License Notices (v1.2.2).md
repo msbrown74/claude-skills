@@ -14,7 +14,7 @@ Except for the passages named in the Wikipedia section below, this skill is rele
 - Authors: the page's contributors, listed in its history at https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&action=history
 - Maintained by WikiProject AI Cleanup: https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup
 - License: Wikipedia text is available under the Creative Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
-- Accessed: 2026-11-12
+- Accessed: 2026-12-08
 
 The page is a field guide to patterns that appear in AI-written text. It informed this skill's pattern catalog, including its vocabulary, formatting, citation and chatbot-residue patterns. This skill was written by msbrown74. It is not endorsed by Wikipedia, WikiProject AI Cleanup or the Wikimedia Foundation.
 
@@ -33,7 +33,7 @@ To the extent copyright protects those lists, they are adapted from the Wikipedi
 - Repository: https://github.com/blader/humanizer
 - Author: Siqi Chen
 - License: MIT (notice below)
-- Versions reviewed: 2.9.0 through 4.0.0, accessed 2026-11-12
+- Versions reviewed: 2.9.0 through 4.0.0, accessed 2026-12-08 (4.0.0 is still the latest release)
 
 This published humanizer skill is itself built on the Wikipedia page above. Several of its pattern families and its chat, file and embedded output modes parallel those in this skill. This skill was written by msbrown74 and is not endorsed by its author.
 
@@ -66,7 +66,7 @@ SOFTWARE.
 - Repository: https://github.com/Aboudjem/humanizer-skill
 - Author: Adam Boudjemaa
 - License: MIT (notice below)
-- Version reviewed: repository commit a58df06 (2026-09-06), accessed 2026-11-12
+- Version reviewed: repository commit ae6ce56 (2026-11-17), latest release v0.8.4, accessed 2026-12-08
 
 This published humanizer skill lists AI-tool markup leaks across five chatbot providers, along with the tracking parameters those tools add to URLs. It also applies a tiered vocabulary rule that treats lower-tier words as evidence only in clusters, and it protects quoted, technical and human-written text. Each of these parallels this skill. This skill was written by msbrown74 and is not endorsed by its author.
 

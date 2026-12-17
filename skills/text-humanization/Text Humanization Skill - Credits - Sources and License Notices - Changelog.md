@@ -1,5 +1,10 @@
 # Changelog: Text Humanization Skill credits and license notices
 
+## 1.2.2 (2026-12-17)
+
+- Updated the Wikipedia accessed date and the blader/humanizer accessed date to 2026-12-08; blader/humanizer 4.0.0 is still the latest release.
+- Updated the Aboudjem/humanizer-skill review to repository commit ae6ce56 (2026-11-17), latest release v0.8.4, accessed 2026-12-08.
+
 ## 1.2.1 (2026-11-26)
 
 - Replaced the author's real name with the GitHub user name msbrown74 in the credits and in this changelog.
