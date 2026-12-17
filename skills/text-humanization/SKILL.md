@@ -1,7 +1,7 @@
 ---
 name: "text-humanization"
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 description: Rewrites AI-drafted or stilted text to read as natural, human-written prose by systematically countering statistical and stylistic AI-writing signatures across vocabulary, punctuation, sentence rhythm, structure, citation handling, and residual chatbot artifacts, with intensity scaled to how it is invoked. Use when the user asks to "humanize" a draft, make text "sound less AI," "reduce AI writing tells," run text through the "humanization protocol," or otherwise explicitly requests this rewrite treatment for AI-drafted content. Do NOT use for ordinary drafting, editing, or writing requests where the user hasn't flagged AI-sounding phrasing as a problem — this is an explicit, invasive style transform, not a default writing style.
 ---
 

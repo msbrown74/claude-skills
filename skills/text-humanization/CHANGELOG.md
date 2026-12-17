@@ -2,6 +2,11 @@
 
 Earlier version history of SKILL.md was not recorded in the skill folder; this file starts at v1.0.2. The credits file has its own changelog.
 
+## v1.1.2 (2026-12-17)
+
+### Fixed
+- Review notes now show the credits edits as applied and no longer say the credits file is unchanged or the changelog entry is a draft.
+
 ## v1.1.1 (2026-12-17)
 
 ### Changed
