@@ -15,7 +15,9 @@ Each one is a custom [Agent Skill](https://platform.claude.com/docs/en/agents-an
 | [`qc-sweep`](skills/qc-sweep/SKILL.md) | Runs a 12-step quality-control review of an existing document and returns a tabulated fix menu ranked Critical, Major, or Minor. Also checks cross-references, numbering, and defined terms. | "run a QC sweep on this document" |
 | [`qc-sweep-xlsx`](skills/qc-sweep-xlsx/SKILL.md) | Runs the same style of 12-step review on a spreadsheet or workbook, covering formulas, hidden content, links, and data integrity. | "run a QC sweep on this workbook" |
 | [`reverse-outlining-documents`](skills/reverse-outlining-documents/SKILL.md) | Extracts the heading hierarchy of an existing document into a read-only outline with structural notes. | "reverse outline this" |
+| [`skill-qc-review`](skills/skill-qc-review/SKILL.md) | Reviews an existing agent skill and returns one copy-paste QC report: spec check, 0-100 rubric, security, behavioral tests, trigger conflicts, and a fix for each finding. | "QC my skill" |
 | [`spotify-playlist-builder`](skills/spotify-playlist-builder/SKILL.md) | Builds a private Spotify playlist in order, with an original cover and a short description, by mirroring a published track list or generating one from a mood, theme, or seed songs. Drives the Spotify web player in your signed-in browser. | "build this playlist on Spotify" |
+| [`spreadsheet-onboarding`](skills/spreadsheet-onboarding/SKILL.md) | Surveys a spreadsheet in read-only mode before any edit: sheets, structures, references, rules, context, and a history log, ending in a READY or BLOCKED status. | "onboard this workbook" |
 | [`text-humanization`](skills/text-humanization/SKILL.md) | Rewrites AI-drafted or stilted text so it reads as natural, human-written prose. | "humanize this draft" |
 | [`thread-archivist`](skills/thread-archivist/SKILL.md) | Packages a conversation into one copy-paste block (background, decisions, open items, next step) for continuing in a new chat. | "archive this thread" |
 | [`truth-seeking-panel`](skills/truth-seeking-panel/SKILL.md) | Stress-tests a claim or decision with a panel of fictional expert personas, cross-examination, and a scored resilience report. Offers an optional self-managed mode on request. | "run the truth-seeking panel on this" |
@@ -23,7 +25,7 @@ Each one is a custom [Agent Skill](https://platform.claude.com/docs/en/agents-an
 
 ## Install
 
-**Claude Code plugin (all twelve skills at once)**
+**Claude Code plugin (all fourteen skills at once)**
 
 This repository is also a Claude Code plugin marketplace. In Claude Code on your computer (terminal, desktop app, or VS Code), run:
 

@@ -1,6 +1,6 @@
 {
   "name": "core-skills",
-  "description": "Custom skills for document and spreadsheet QC, reverse outlining, text humanization, thread handoffs, expert-panel review, project-instruction sync, memory cleanup, prompt writing, durable-product buying research, Spotify playlist building, and image-option contact sheets.",
+  "description": "Custom skills for document and spreadsheet QC, reverse outlining, text humanization, thread handoffs, expert-panel review, project-instruction sync, memory cleanup, prompt writing, durable-product buying research, Spotify playlist building, image-option contact sheets, skill QC reviews, and spreadsheet onboarding.",
   "author": {
     "name": "msbrown74"
   },

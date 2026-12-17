@@ -1,4 +1,4 @@
-# Generating a list (v1.1.0)
+# Generating a list (v1.1.1)
 
 Author: msbrown74. Read this at workflow step 2 when there is no published list and the user gives a mood, theme, keywords, lyrics, seed songs or a taste profile.
 
@@ -33,7 +33,7 @@ If nobody can answer (Self-managed, or the user says to decide), use these defau
 - Choose only real, released recordings. Recall artist, title and album, and mark anything unsure for checking. Do not invent a track to fill a slot or pad with weak fits to reach the count; a shorter list is correct, and say so.
 - Prefer the original recording over a famous cover, including an original in another language when the theme invites it. Prefer deep cuts over obvious hits when the user chose that (skip an artist's signature hits unless asked). When the theme is playful, titles, artist names or cover art that echo it are fair hooks.
 - Do not repeat a song within the list. At most two tracks per artist unless the request is about an artist, at most two per album, and no two tracks in a row by the same artist.
-- Draft a candidate pool about 30% larger than the target, every pick a strong fit, so that failed lookups do not shorten the list; resolve the pool, then keep the best N in arc order. Never pad with weak fits to reach the count.
+- Draft a candidate pool about 30% larger than the target, every pick a strong fit, so that failed lookups do not shorten the list; resolve the pool, then keep the best N in arc order.
 - Order for an arc (opening, build, peak, release) rather than a shuffle, balancing tempo and energy and avoiding abrupt drops in quality. A similar-to-seeds list opens with familiar tracks and moves gradually outward. With several seed styles, say whether you interleaved or blocked them.
 - Give each row a Note of under 12 words saying why it fits.
 

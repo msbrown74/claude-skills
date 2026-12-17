@@ -8,7 +8,7 @@
     {
       "name": "core-skills",
       "source": "./",
-      "description": "Twelve custom skills: delta-sync-maintenance, memory-dream, no-bs-buyers-guide, prompt-maestro, qc-sweep, qc-sweep-xlsx, reverse-outlining-documents, spotify-playlist-builder, text-humanization, thread-archivist, truth-seeking-panel, and visual-variations.",
+      "description": "Fourteen custom skills: delta-sync-maintenance, memory-dream, no-bs-buyers-guide, prompt-maestro, qc-sweep, qc-sweep-xlsx, reverse-outlining-documents, skill-qc-review, spotify-playlist-builder, spreadsheet-onboarding, text-humanization, thread-archivist, truth-seeking-panel, and visual-variations.",
       "category": "productivity"
     }
   ]
