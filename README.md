@@ -8,6 +8,7 @@ Each one is a custom [Agent Skill](https://platform.claude.com/docs/en/agents-an
 
 | Skill | What it does | Try saying |
 |---|---|---|
+| [`calendar-event-creator`](skills/calendar-event-creator/SKILL.md) | Turns messy inputs (screenshots, emails, itineraries, confirmations) into correct calendar events: full verbatim details, location-derived time zones, and a read-back check. Your personal style profile is kept outside the skill, in your own memory or a file. | "add this to my calendar" |
 | [`delta-sync-maintenance`](skills/delta-sync-maintenance/SKILL.md) | Reviews recent chats in a Claude Project and turns the confirmed facts into a refreshed Project Instructions block. | "run delta-sync" |
 | [`memory-dream`](skills/memory-dream/SKILL.md) | Audits Claude's persistent memory for contradictions, stale or duplicate facts, and bloat, then proposes a cleanup plan and applies only what you approve. Scheduled runs are report-only. | "clean up my memory" |
 | [`no-bs-buyers-guide`](skills/no-bs-buyers-guide/SKILL.md) | Investigates a durable product like evidence in a durability case file: owner-sentiment forensics, clone and certification checks, recall search, and a scored pick or an e-waste call. Reports what it checked and what it could not. | "what's the most durable robot vacuum?" |
@@ -25,7 +26,7 @@ Each one is a custom [Agent Skill](https://platform.claude.com/docs/en/agents-an
 
 ## Install
 
-**Claude Code plugin (all fourteen skills at once)**
+**Claude Code plugin (all fifteen skills at once)**
 
 This repository is also a Claude Code plugin marketplace. In Claude Code on your computer (terminal, desktop app, or VS Code), run:
 
