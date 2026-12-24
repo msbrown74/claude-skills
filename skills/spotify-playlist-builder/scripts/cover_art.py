@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Original abstract playlist covers, drawn from scratch with NumPy and Pillow.
-Author: msbrown74. Version 1.1.1.
+Author: msbrown74. Version 1.2.0.
 
 Usage:
-  python3 cover_art.py [output.jpg] [--theme NAME] [--seed N]
+  python3 cover_art.py [output.jpg] [--theme NAME] [--seed N] [--title TEXT] [--text-style band|shadow]
 
-Themes (all original shapes; no logos, lettering or existing artwork):
+Themes (all original shapes; no logos or existing artwork; lettering only with --title):
   brass   gold arcs radiating from a bell over a starfield (brass, fanfare, orchestral)
   drift   soft glowing orbs and flowing light bands on teal-to-violet (electronic, ambient, floating)
   ripple  concentric rings spreading over a deep blue-green field (echoes, water, world, acoustic)
   dusk    layered ridgelines under a low sun (folk, desert, road, landscape)
+
+--title writes the playlist title on the cover (band: dark strip behind the words; shadow: words with a soft shadow only).
+Other renders can call add_title(img, title, style) on a 640x640 RGB image.
 
 Requires: numpy, pillow. Output: 640x640 JPEG (about 20-85 KB), suitable for
 Spotify's playlist cover upload (keep it under 200 KB; JPEG recommended).
@@ -21,11 +24,62 @@ import random
 
 try:
     import numpy as np
-    from PIL import Image, ImageDraw, ImageFilter
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
 except ImportError as e:
     raise SystemExit("Missing package '%s'. Install with: pip install numpy pillow" % e.name)
 
 S = 1600  # working size; downscaled to 640 at the end
+FONTS = ["DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "Arial Bold.ttf", "arialbd.ttf",
+         "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"]
+
+
+def _font(size):
+    for f in FONTS:
+        try:
+            return ImageFont.truetype(f, size)
+        except OSError:
+            pass
+    raise SystemExit("No bold TrueType font found; add a font path to FONTS in cover_art.py.")
+
+
+def _wrap(d, text, font, width):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if cur and d.textlength(t, font=font) > width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = t
+    return lines + [cur]
+
+
+def add_title(img, title, style="band"):
+    """Write the title on a 640x640 RGB image: largest size that fits in at most 3 lines."""
+    img = img.convert("RGBA")
+    d = ImageDraw.Draw(img)
+    for size in range(76, 27, -4):
+        font = _font(size)
+        lines = _wrap(d, title, font, 540)
+        if len(lines) <= 3 and all(d.textlength(t, font=font) <= 540 for t in lines):
+            break
+    lh = int(size * 1.2)
+    h = lh * len(lines)
+    y0 = 640 - 56 - h
+    if style == "band":
+        band = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(band).rectangle([0, y0 - 24, 640, 640], fill=(6, 8, 16, 175))
+        img = Image.alpha_composite(img, band)
+    else:
+        sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sh)
+        for i, t in enumerate(lines):
+            sd.text((320 + 2, y0 + i * lh + 3), t, font=font, fill=(0, 0, 0, 255), anchor="ma")
+        img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(5)))
+    d = ImageDraw.Draw(img)
+    for i, t in enumerate(lines):
+        d.text((320, y0 + i * lh), t, font=font, fill=(255, 255, 255, 255), anchor="ma")
+    return img.convert("RGB")
 
 
 def gradient(top, mid, glow, cx, cy, glow_r, glow_k):
@@ -155,7 +209,11 @@ if __name__ == "__main__":
     ap.add_argument("output", nargs="?", default="cover.jpg")
     ap.add_argument("--theme", choices=sorted(THEMES), default="brass")
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--title")
+    ap.add_argument("--text-style", choices=["band", "shadow"], default="band")
     a = ap.parse_args()
     img = THEMES[a.theme](a.seed).convert("RGB").resize((640, 640), Image.LANCZOS)
+    if a.title:
+        img = add_title(img, a.title, a.text_style)
     img.save(a.output, quality=90, optimize=True)
     print(a.output, os.path.getsize(a.output), "bytes")

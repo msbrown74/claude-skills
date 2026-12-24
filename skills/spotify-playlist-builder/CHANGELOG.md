@@ -2,6 +2,17 @@
 
 Earlier version history was not recorded in the skill folder; this file starts at v8.0.0. The version packaged before that was v7.0.0.
 
+## v8.2.0 (2026-12-24)
+
+Version is MINOR under the project's rule (substantive content). Tested on four sample renders (band, shadow, a long title, no title); readable at 60 px; not run in a full live playlist build.
+
+### Added
+- **Title on two cover options.** Options B and E carry the playlist's title, drawn in code (B on a dark strip, E with a shadow). The title is the part after the source prefix, or the whole name when it is 24 characters or fewer. `scripts/cover_art.py` (v1.2.0) gained `--title` and `--text-style band|shadow` and an `add_title` function for other renders.
+- **Rename.** If the cover carries the old title, the skill asks whether to make a new cover.
+
+### Changed
+- The hard rule on cover text now allows the playlist's own title on B and E.
+
 ## v8.1.0 (2026-12-17)
 
 Version is MINOR under the project's rule (substantive content). Not re-tested live.

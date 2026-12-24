@@ -1,11 +1,11 @@
-# Cover pipeline (v1.3.1)
+# Cover pipeline (v1.4.0)
 
 Author: msbrown74. Use this when the user wants better-looking covers than `scripts/cover_art.py` themes give. In Claude's sandbox: 2 CPU cores, no GPU. Run any job over about 20 seconds in the background (`nohup ... &`) and poll. View every render before it goes on a sheet; if you cannot view images, skip the check and say the cover is unreviewed.
 
 ## Flow
 1. If `visual-variations` (or another contact-sheet skill) makes the sheet and collects the letter, this pipeline only renders the pick (the final render in step 2, then step 4). Otherwise plan six options that differ in subject, medium and palette, mixing Blender 3D options (A to C) with Python drawings (D to F).
 2. Draft each at 480 to 640 px with 32 samples; fix problems; shrink each option to about 60 px and keep only options whose focal point still reads (avoid the genre's obvious image); then render finals at 1600 px for a pure Python design, or at 960 px with 64 to 96 samples for a Blender render.
-3. Build a 3x2 lettered contact sheet (480 px cells, 8 px white gutters, white letter tab top left), send it with `SendUserFile` (or the host's equivalent), ask which letter with `AskUserQuestion` (options A to D; E or F through Other).
+3. Build a 3x2 lettered contact sheet (480 px cells, 8 px white gutters, white letter tab top left; B and E carry the title via `add_title` in `scripts/cover_art.py`, B with a band and E with a shadow), send it with `SendUserFile` (or the host's equivalent), ask which letter with `AskUserQuestion` (options A to D; E or F through Other).
 4. Downscale the pick to 640x640 (`cv2.INTER_AREA`), JPEG quality 90, under 200 KB (check with `os.path.getsize`; re-save at quality 86, 84, 82, then 80 if over; see Tweaks and line art), save under `<work>` with a plain filename, upload as in SKILL.md.
 
 ## Blender (bpy)
@@ -30,7 +30,7 @@ Author: msbrown74. Use this when the user wants better-looking covers than `scri
 - With no image tool, a six-option sheet drawn in Pillow and numpy (gradients, rings, glows, grain, a lettered tab per cell) worked and passed the viewing check; say it shows composition and palette only.
 
 ## Checks before the sheet
-Six visibly different cells, letters in order A to F, no text other than the letters, no existing artwork, brand or character. Tell the user plainly which option is weakest.
+Six visibly different cells, letters in order A to F, no text other than the letters and, on B and E, the title, no existing artwork, brand or character. Tell the user plainly which option is weakest.
 
 ## Fallbacks
 No file-send tool: save the sheet in `<work>` and give its path. No image viewing: skip the visual check, use only the `cover_art.py` themes, and say the cover is unreviewed. No code execution: skip the cover, say so in the report, and offer a one-line cover idea.
