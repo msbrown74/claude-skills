@@ -1,5 +1,10 @@
 # Changelog: Text Humanization Skill credits and license notices
 
+## 1.2.3 (2026-12-24)
+
+- Updated all three sources to 2026-12-24: blader/humanizer reviewed through 5.0.2, and Aboudjem/humanizer-skill at commit 0a5f1c8 (release v0.8.5).
+- Reran the word-for-word comparison with the Wikipedia page and extended the CC BY-SA 4.0 notice to the channel 13 sentence on corrective framings, added in skill v1.1.0.
+
 ## 1.2.2 (2026-12-17)
 
 - Updated the Wikipedia accessed date and the blader/humanizer accessed date to 2026-12-08; blader/humanizer 4.0.0 is still the latest release.

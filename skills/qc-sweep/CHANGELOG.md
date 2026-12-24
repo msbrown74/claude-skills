@@ -2,6 +2,11 @@
 
 Earlier version history was not recorded in the skill folder; this file starts at v1.3.0.
 
+## v1.3.1 (2026-12-24)
+
+### Fixed
+- Added fallbacks for hosts without the named skills or tools, page rendering, or an `output/` folder.
+
 ## v1.3.0 (2026-11-26)
 
 Internal-defect fixes from an audit of v1.2.0. Version is MINOR because selection and report-placement behavior changed. The same three defects were fixed in qc-sweep-xlsx v2.1.0.

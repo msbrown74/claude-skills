@@ -2,6 +2,34 @@
 
 Earlier version history of SKILL.md was not recorded in the skill folder; this file starts at v1.0.2. The credits file has its own changelog.
 
+## v1.2.0 (2026-12-24)
+
+Owner decisions on the 2026-12-24 source freshness check.
+
+### Added
+- **Source narration (channel 5).** Plain facts are stated directly, with no footnote added in place of the removed wording. Disputed claims, opinions and existing formal citations keep their sources.
+- **Claim strength (channel 1).** Certainty, correlation versus cause, and plan versus promise stay as they are in the source.
+- **Repeated paragraph pattern (channel 9).** Paragraphs that follow the same sequence of moves are varied, and tacked-on lessons are cut.
+- **Home-page links (channel 12).** A full citation that links only to a home page is reported, not repaired.
+- **Editor notes (channel 13).** Notes left for a later editor, especially hidden ones, become visible one- or two-word tags such as [CHECK DATE].
+- **Casual human writing (protected text).** Left as it is unless the user explicitly asks for a heavy rewrite.
+
+### Changed
+- File mode and the verification pass now allow for the new tags, link reports and source-wording rule.
+
+## v1.1.4 (2026-12-24)
+
+Small updates from the 2026-12-24 source freshness check.
+
+### Changed
+- **Significance phrases (channel 10).** Added claims that a subject "shaped discussions" or "contributed to debates" about something else.
+- Credits file updated to v1.2.3; see its own changelog.
+
+## v1.1.3 (2026-12-24)
+
+### Fixed
+- Removed a stray hyphen in "formally typeset".
+
 ## v1.1.2 (2026-12-17)
 
 ### Fixed

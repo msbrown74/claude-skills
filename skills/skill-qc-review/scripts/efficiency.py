@@ -52,7 +52,7 @@ def main():
     elif d_tok > 220:
         s -= 10; findings.append(f"name and description about {d_tok} tokens; they load in every chat, aim for 220 or less (the spec suggests about 100; the 220 cut-off is a local judgement, no host documents it)")
     elif d_tok > 120:
-        s -= 3; findings.append(f"name and description about {d_tok} tokens; the spec suggests about 100 for this always-loaded part, so keep only the triggers that earn their place; six quoted phrases earn the full 12 rubric points, so trimming below that trades score for size; hosts budget differently (see Host facts in references/criteria.md), so treat this deduction as a local judgement")
+        s -= 3; findings.append(f"name and description about {d_tok} tokens; the spec suggests about 100 for this always-loaded part, so keep only the triggers that earn their place; six quoted phrases earn the full 10 rubric points, so trimming below that trades score for size; hosts budget differently (see Host facts in references/criteria.md), so treat this deduction as a local judgement")
     # 2 Body cost when triggered.
     # No size cut-off: the standard is the same results with fewer tokens.  Deduct only when slim_plan finds text that
     # every run loads and most runs do not need.  Size alone is information (the specification suggests under 5,000).

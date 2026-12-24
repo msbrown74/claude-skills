@@ -1,11 +1,11 @@
 ---
 name: "skill-qc-review"
-description: 'Reviews an existing agent skill (SKILL.md, folder, ZIP or pasted markdown) and returns one copy-paste QC report: spec check, 0-100 rubric, security, reviewer read, behavioral tests, trigger conflicts, efficiency, tool descriptions, each finding paired with a fix.  Changes nothing unless the user asks.  Do NOT use to create a skill or save skill files (use a skill-authoring skill instead), to review source code, or to QC an ordinary document (use QC-Sweep instead).  Use when the user asks to "score this skill", "evaluate this skill", "QC my skill", "audit this SKILL.md", "test my skill" or "check this skill for trigger conflicts".'
+description: 'Reviews an existing agent skill (SKILL.md, folder, ZIP or pasted markdown) and returns one copy-paste QC report: spec check, 0-100 rubric, security, reviewer read, behavioral tests, trigger conflicts, efficiency, tool descriptions, each finding paired with a fix.  Changes nothing unless the user asks.  Do NOT use to create a skill or save skill files (use a skill-authoring skill instead), to review source code, or to QC an ordinary document (use qc-sweep instead).  Use when the user asks to "score this skill", "evaluate this skill", "QC my skill", "audit this SKILL.md", "test my skill" or "check this skill for trigger conflicts".'
 license: MIT (see LICENSE).  Third-party notices in NOTICE.md.
 compatibility: Any LLM agent host; Python 3 optional.
 metadata:
-  version: "1.7.1"
-  date: "2026-12-16"
+  version: "1.7.2"
+  date: "2026-12-24"
   author: "msbrown74"
 ---
 

@@ -2,7 +2,7 @@
 name: "prompt-maestro"
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.2.3"
 description: Writes, fixes, improves, and adapts prompts for a specific AI tool (LLMs, coding agents, image, video, 3D, voice, and workflow tools). Use when the user explicitly asks for a prompt, for example "write a prompt for Midjourney", "improve this prompt", "adapt this prompt for Claude", "fix my prompt", or "make a Cursor prompt". Do NOT use for general chat, coding, or document writing (use docx, pptx, or xlsx for files). Based on prompt-master by nidhinjs (Nidhin Joseph Nelson), MIT.
 ---
 
@@ -137,7 +137,6 @@ For Adapt tasks, this overrides Template L's "always ask": ask which tool the or
 
 **Unknown tool:**
 Identify the closest matching tool category from context. If genuinely unclear, ask: "Which tool is this for?" — then route accordingly. If no listed tool matches, use the closest related category.
-Then build using the closest matching category.
 
 ---
 

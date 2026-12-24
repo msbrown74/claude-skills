@@ -1,7 +1,7 @@
 ---
 name: "qc-sweep"
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 description: "Runs a rigorous 12-step quality-control review of an EXISTING document (reports, specs, proposals, memos, technical deliverables, letters) and returns a tabulated, selectable fix menu — every issue classified Critical, Major, or Minor, given a reason, and paired with a proposed fix (lettered when a fix has options) that the user picks by ID to apply. Covers editing artifacts, structure/formatting, cross-references and numbering, defined terms, content accuracy, completeness, clarity, grammar/style, data and visuals, citations (with mandatory external verification), visual rendering QA, and final compliance. Use when the user asks to \"run a QC sweep\", \"QC this document\", \"quality check this report\", \"review this document for quality\", \"do a document QC review\", \"proofread and quality-check this\", or \"run the 12-step review\". Do NOT use to CREATE or write a new document (use docx / pdf / pptx), to summarize a document's content (answer directly), or to review source code (use code-review)."
 ---
 
@@ -53,7 +53,7 @@ User: "Run a QC sweep on this report"  (file in input/)
   there is no `input/` folder, use the file the user attached or named.
 - Read with the format-appropriate path: `.docx` → the `docx` skill (so you can
   detect tracked changes/comments and render to images); `.pdf` → the `pdf`
-  skill; plain text/markdown → `Read`.
+  skill; plain text/markdown → `Read`. If a skill or tool named in this document is unavailable, use the host's equivalent.
 - If no file is found, say so plainly and ask the user to attach it. Never QC a
   document you could not read; never invent its contents.
 
@@ -93,7 +93,7 @@ content is Critical.
 Render the document in its intended format (convert `.docx`/`.pdf` pages to images
 and `Read` them) and verify layout integrity: page breaks, widows/orphans, table
 formatting, column alignment, indentation consistency, and spacing artifacts that
-plain text does not reveal.
+plain text does not reveal. If pages cannot be rendered, label layout findings "static, not rendered".
 
 ### Step 5 — Content accuracy
 Check that facts, figures, and statements are internally consistent. Flag
@@ -279,7 +279,7 @@ After the user replies with their selection:
 - **Apply only what the user selects.** Present the findings table and wait;
   edit the document only for the findings (and lettered options) the user picks.
   Never apply an unselected fix, and never auto-rewrite the whole document.
-- **Preserve the original.** Save revisions as a new file in `output/`; never
+- **Preserve the original.** Save revisions as a new file in `output/` (or the session's working folder); never
   overwrite or rename the user's uploaded document, and re-run rendering QA after applying.
 - **Never flatten fields or clear review marks.** Preserve Word fields when
   applying fixes, and never accept, reject, or delete existing tracked changes or

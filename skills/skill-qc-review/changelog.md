@@ -2,6 +2,14 @@
 
 All notable changes to this package.  Versions use SemVer (major.minor.patch).  Dates are local (US Central).
 
+## 1.7.2 (24 December 2026)
+
+### Fixed
+- `efficiency.py` message said trigger phrases earn 12 rubric points; the rubric gives 10.
+- `skill_check.py` usage line now lists `--spec-strict`.
+- `behavioral.md` names the step 4 use of its trigger protocol and the per-case keys `efficiency.py` reads.
+- Description spells `qc-sweep` as the skill is named; updated the metadata date.
+
 ## 1.7.1 (17 December 2026)
 Source: the owner's standard for shortening: same results with fewer tokens, no fixed size cut-off in either direction; a change that alters nothing a real run would show is not worth reporting.
 ### Removed (from 1.7.0)

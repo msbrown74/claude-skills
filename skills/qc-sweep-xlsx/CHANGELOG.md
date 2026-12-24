@@ -2,6 +2,11 @@
 
 Earlier version history was not recorded in the skill folder; this file starts at v2.1.0.
 
+## v2.1.2 (2026-12-24)
+
+### Fixed
+- Added fallbacks for hosts without `input/` or `output/` folders, or without the xlsx skill and its scripts.
+
 ## v2.1.1 (2026-11-26)
 
 Administrative fix. Version is PATCH.

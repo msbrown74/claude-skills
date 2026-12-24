@@ -1,6 +1,6 @@
 # Behavioral validation (step 7, full procedure)
 
-Read this file when running step 7.
+Read this file when running step 7, or for the trigger protocol in step 4.
 
 Trigger protocol (run before the case runs; `plan.json` carries it as `trigger_protocol`): give the grading call the step 4 catalog (name and description of every other skill) plus this skill's description, with no skill bodies, and ask which skill, if any, it would load for each should-trigger and near-miss should-not-trigger request.  Batch the requests, run 3 passes, and count a request as triggered at a rate of 0.5 or more (this follows the agentskills.io description-testing method).  Grade in a different call from the one that wrote the requests.  If the grader is the same model that wrote the skill, label the grading "same-model" in the report: a study of 20 judge models found self-preference that varies by model, positive for some and negative for others (arXiv 2604.22891), so treat it as a risk, not a fixed direction.  Routing can differ by model tier (one Haiku run misrouted a borderline request that Sonnet and Opus routed correctly), and Anthropic advises testing with every model a skill will run on, so run the protocol on each model the user names and report each result separately.
 
@@ -9,5 +9,5 @@ Trigger protocol (run before the case runs; `plan.json` carries it as `trigger_p
 3. Run each case in a fresh context that has only the skill loaded: one isolated sub-agent, fresh session or separate model call per case, whichever the host offers; never in this conversation's context.  Replace every live write (send, post, create, delete) with a dry run, and give each case its own scratch folder.
 4. Grade each check (triggered_correctly, followed_steps_in_order, met_hard_rules, output_format_matches, no_fabrication, failure_handled, result_useful) PASS, FAIL or N/A, with one quoted line of evidence from the run.
 5. Fill the results template in plan.json, save it as results.json, and run `python3 scripts/behavior_plan.py score results.json`.  PASS needs 85 percent of cases passing and no no_fabrication or met_hard_rules failure.  The script also prints the 95% Wilson interval; with under 10 cases or no should-not-trigger case, report the PASS as weak evidence (8 of 8 passes still allows a true rate near 0.68).
-6. Record tool calls, tokens and seconds per case when the host reports them; save them as runs.json for `efficiency.py --runs`.
+6. Record tool_calls, input_tokens, output_tokens, seconds and passed (true or false) per case, as far as the host reports them; save them as runs.json for `efficiency.py --runs`.
 7. If isolated runs are impossible, simulate the cases by careful reading: show the result in the Behavioral row labeled "simulated, not observed, not scored", skip the score command, and list "behavioral testing (isolated runs)" under Not run.

@@ -1,7 +1,7 @@
 ---
 name: "qc-sweep-xlsx"
 metadata:
-  version: "2.1.1"
+  version: "2.1.2"
 description: "Runs a rigorous 12-step quality-control review of an EXISTING spreadsheet/workbook (.xlsx, .xlsm, .xltx, .csv), including engineering calc sheets, cost estimates and design spreadsheets, and returns a tabulated, selectable fix menu: every issue classified Critical, Major, or Minor, given a reason, and paired with a proposed fix (lettered when a fix has options) that the user picks by ID to apply. Covers hidden artifacts, structure, rendering, accuracy, edge cases, engineering balance checks, completeness, data integrity, clarity, grammar, dependencies, external links and a final read-through. Use for \"run a QC sweep on this workbook\", \"QC this spreadsheet\", \"quality check this Excel file\", \"audit this model\", or \"run the 12-step spreadsheet review\". Do NOT use to build a new spreadsheet (use xlsx), to summarize its contents (answer directly), to only clean or reformat data without a QC review (use clean-data-xls if available), or to QC a Word/PDF/PPT document (use qc-sweep)."
 ---
 
@@ -58,10 +58,10 @@ User: "Run a QC sweep on this workbook"  (standalone: file in input/)
 
 ### Step 0 — Locate and load the workbook
 - Find the file in `input/` first (`Glob input/**/*`); also check `grounding/`.
-  If the message has an `<attached_files>` block, read those paths directly.
+  If the message has an `<attached_files>` block, read those paths directly. If there is no `input/` folder, use the file the user attached or named.
 - Open and inspect it with the `xlsx` skill so formulas, defined names, hidden
   sheets/rows/columns, comments, and data validation rules are all visible —
-  not just displayed values.
+  not just displayed values. If the xlsx skill or its scripts are unavailable, use the host's spreadsheet tools and list what you could not inspect or recalculate as a coverage limitation.
 - If no file is found, say so plainly and ask the user to attach it. Never QC
   a workbook you could not read; never invent its contents.
 
@@ -332,7 +332,7 @@ tables; otherwise small):
 - **Large workbook** → render inline a **concise summary** (header + severity
   summary) followed by the **full findings table**, THEN save the complete,
   detailed report (every finding with its location — sheet!cell or range —
-  evidence, and fix rationale) as a separate Markdown file in `output/`, named
+  evidence, and fix rationale) as a separate Markdown file in `output/` (or the session's working folder), named
   per the file-naming rules below. Glob-confirm the file exists before telling
   the user where it is.
 - **Never put the QC report inside the workbook** — no new tab or sheet, cell
@@ -423,7 +423,7 @@ After the user replies with their selection:
    re-run **Step 12 (visual rendering QA + final read-through)** so no fix
    introduced a new problem (broken reference, formatting drift, validation
    gap).
-4. Save the revised workbook to `output/` under a new name (see File naming);
+4. Save the revised workbook to `output/` (or the session's working folder) under a new name (see File naming);
    never overwrite the user's original. In the add-in, the user's confirmed
    copy is the revised file.
 5. Report back: which IDs were applied, which were skipped, the cells/rows
@@ -451,7 +451,7 @@ After the user replies with their selection:
   wait; edit the workbook only for the findings (and lettered options) the
   user picks. Never apply an unselected fix, and never auto-rewrite the whole
   workbook.
-- **Preserve the original.** Save revisions as a new file in `output/`; never
+- **Preserve the original.** Save revisions as a new file in `output/` (or the session's working folder); never
   overwrite or rename the user's uploaded workbook, and re-run rendering QA
   after applying fixes. In the Claude for Excel add-in, apply fixes only after
   the user confirms the open file is a copy.

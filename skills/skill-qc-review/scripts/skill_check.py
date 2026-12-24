@@ -575,7 +575,7 @@ def resolve_input(arg, extract_to=None):
 
 def main():
     paths = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if not paths: sys.exit("usage: skill_check.py <SKILL.md | skill folder | skill.zip or .skill> [--json] [--extract-to DIR]")
+    if not paths: sys.exit("usage: skill_check.py <SKILL.md | skill folder | skill.zip or .skill> [--json] [--extract-to DIR] [--spec-strict]")
     ext = sys.argv[sys.argv.index("--extract-to") + 1] if "--extract-to" in sys.argv else None
     if ext and ext in paths: paths.remove(ext)
     path = resolve_input(paths[0], ext)

@@ -1,5 +1,10 @@
 # no-bs-buyers-guide changelog
 
+## v1.4.1 (2026-12-24)
+
+### Fixed
+- Step 1 now calls the middle tier "Mid", matching the rest of the skill.
+
 ## v1.4.0 (2026-11-29)
 
 Defines BIFL, Safe Value and Quality Value, fixes the unit behind "how many ... show each", and brings consumables (food included) inside the five-section format. Built from three self-managed truth-seeking panels (Panel 1 BIFL and Safe Value, Panel 3 counting unit; Panel 2, consumables, was not run) plus the owner's instruction on 2026-11-29 to stop asking and decide.

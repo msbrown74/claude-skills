@@ -1,5 +1,11 @@
 # prompt-maestro changelog
 
+## v1.2.3 (2026-12-24)
+
+### Fixed
+- Grok news eval case now requires both Web Search and X Search, matching the Grok profile; split two expectations that shared one line.
+- Removed a repeated sentence under "Unknown tool".
+
 ## v1.2.2 (2026-11-26)
 
 Editorial fixes from an audit of v1.2.1.
